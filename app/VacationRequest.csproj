@@ -4,6 +4,14 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- A desktop app should not hold lots of memory like a server -->
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+  </PropertyGroup>
+
+  <!-- Published installers carry the .NET + ASP.NET runtime, so users install nothing else.
+       Only when a runtime id is given (dotnet publish -r ...), so "dotnet run" and the tests are unaffected. -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <SelfContained>true</SelfContained>
   </PropertyGroup>
 
   <ItemGroup>
