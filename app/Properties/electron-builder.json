@@ -1,5 +1,18 @@
 ﻿{
+  "extraMetadata": {
+    "description": "Vacation request email builder and balance tracker",
+    "homepage": "https://github.com/esraasami20/vacation-request",
+    "author": { "name": "Esraa Sami", "email": "esraasami20@users.noreply.github.com" }
+  },
   "win": { "target": ["nsis", "portable"] },
-  "mac": { "target": ["dmg"], "category": "public.app-category.productivity" },
-  "linux": { "target": ["AppImage", "deb"], "category": "Office" }
+  "mac": {
+    "target": ["dmg"],
+    "category": "public.app-category.productivity",
+    "identity": null
+  },
+  "linux": {
+    "target": ["AppImage", "deb"],
+    "category": "Office",
+    "maintainer": "Esraa Sami <esraasami20@users.noreply.github.com>"
+  }
 }
