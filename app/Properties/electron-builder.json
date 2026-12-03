@@ -1,0 +1,5 @@
+﻿{
+  "win": { "target": ["nsis", "portable"] },
+  "mac": { "target": ["dmg"], "category": "public.app-category.productivity" },
+  "linux": { "target": ["AppImage", "deb"], "category": "Office" }
+}

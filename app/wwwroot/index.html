@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vacation Request</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Vacation Request</h1>
+  <nav>
+    <button data-tab="request" class="active">New request</button>
+    <button data-tab="history">History</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+</header>
+
+<div id="toast" role="status" hidden></div>
+
+<main>
+<!-- ===== NEW REQUEST ===== -->
+<section id="tab-request">
+  <div id="pending" class="card pending" hidden>
+    <h2>Draft opened in <span id="pending-app">Outlook</span></h2>
+    <p id="paste-note" hidden><strong>The email body is on your clipboard.</strong> Click inside the new email's body and press
+       <strong>Ctrl+V</strong> (<strong>Cmd+V</strong> on Mac). The subject is already filled in.</p>
+    <p>Add <strong>To</strong>, <strong>CC</strong> and <strong>From</strong> in the email, then press Send there.
+       Your balance is <strong>not</strong> updated until you confirm below.</p>
+    <div class="actions left">
+      <button id="confirm" class="primary">I sent it - update my balance</button>
+      <button id="reopen">Open draft again</button>
+      <button id="discard">I did not send it</button>
+    </div>
+  </div>
+
+  <div id="summary" class="card summary" hidden>
+    <strong id="sum-main"></strong>
+    <p id="sum-reserved" class="note"></p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Dates</h2>
+      <div class="row">
+        <label>From date <input type="date" id="start"></label>
+        <label>To date <input type="date" id="end"></label>
+      </div>
+      <p class="hint">Weekends (set in Settings) are skipped. Remove a row for a public holiday, or switch it to Half day.</p>
+      <table id="rows">
+        <thead><tr><th>Date</th><th>Full / Half</th><th>Days</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>Message</h2>
+        <label>Text above the tables
+          <textarea id="greeting" rows="4">Dear all,
+
+Kindly find my vacation request below.</textarea>
+        </label>
+      </div>
+      <div class="card">
+        <h2>Balance (calculated)</h2>
+        <table id="balance">
+          <tr><td>Total annual vacation</td><td id="b-total">-</td></tr>
+          <tr><td>Vacation days already consumed</td><td id="b-consumed">-</td></tr>
+          <tr><td>Balance before this request</td><td id="b-before">-</td></tr>
+          <tr><td>Days requested now</td><td id="b-req">-</td></tr>
+          <tr class="strong"><td>Remaining balance after this request</td><td id="b-rem">-</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Preview</h2>
+    <p><strong>Subject:</strong> <span id="subject">-</span></p>
+    <iframe id="preview" sandbox="" title="Email preview"></iframe>
+  </div>
+
+  <div class="actions">
+    <button id="copy">Copy email</button>
+    <button id="open" class="primary">Open in Outlook</button>
+  </div>
+  <p class="hint right">Nothing is sent by this app. "Copy email" copies the formatted tables so you can paste them into any email.</p>
+</section>
+
+<!-- ===== HISTORY ===== -->
+<section id="tab-history" hidden>
+  <div class="card">
+    <h2>Requests you confirmed as sent</h2>
+    <table id="history">
+      <thead><tr><th>Confirmed</th><th>Dates</th><th>Days</th><th>Remaining</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="hint">Delete an entry if the request was cancelled; its days return to your balance.</p>
+  </div>
+</section>
+
+<!-- ===== SETTINGS ===== -->
+<section id="tab-settings" hidden>
+  <form id="settings-form" class="card" autocomplete="off">
+    <h2>About you</h2>
+    <label>Full name (used in the subject and signature) <input id="s-name" required></label>
+
+    <h2>Vacation</h2>
+    <div class="row">
+      <label>Total annual vacation (days) <input id="s-total" type="number" step="0.5" min="0" value="28"></label>
+      <label>Already consumed before using this app <input id="s-open" type="number" step="0.5" min="0" value="0"></label>
+      <label>...for year <input id="s-year" type="number" min="2000" max="2100"></label>
+    </div>
+    <fieldset>
+      <legend>Weekend days (not counted)</legend>
+      <div id="weekend" class="checks"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Fixed vacation taken every year (e.g. Christmas closure)</legend>
+      <label class="check"><input type="checkbox" id="s-fixed"> Always deduct it from my balance</label>
+      <div class="row">
+        <label>From (day / month)
+          <span class="pair"><input id="s-fsd" type="number" min="1" max="31"><input id="s-fsm" type="number" min="1" max="12"></span></label>
+        <label>To (day / month)
+          <span class="pair"><input id="s-fed" type="number" min="1" max="31"><input id="s-fem" type="number" min="1" max="12"></span></label>
+      </div>
+      <p class="hint">Only working days in the range are counted (weekends above are skipped). These days are counted as taken and are not offered in new requests. If you typed them into "already consumed" above, remove them there to avoid counting twice.</p>
+    </fieldset>
+    <div class="actions">
+      <button type="submit" class="primary">Save settings</button>
+    </div>
+  </form>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

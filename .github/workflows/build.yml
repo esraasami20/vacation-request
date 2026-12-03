@@ -1,0 +1,49 @@
+name: Build installers
+
+on:
+  workflow_dispatch:        # run manually from the Actions tab
+  push:
+    tags: ['v*']            # or push a tag like v1.0.0
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, rid: win-x64,     name: windows }
+          - { os: macos-14,       rid: osx-arm64,   name: mac-apple-silicon }
+          - { os: macos-13,       rid: osx-x64,     name: mac-intel }
+          - { os: ubuntu-latest,  rid: linux-x64,   name: linux }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '9.0.x' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+
+      - name: Test
+        run: dotnet test tests --configuration Release
+        if: matrix.name == 'linux'
+
+      - name: Publish and package
+        working-directory: app
+        run: dotnet publish -c Release -r ${{ matrix.rid }}
+
+      - name: Collect installers
+        shell: bash
+        run: |
+          mkdir -p out
+          find app/bin/Release -type f \( -name '*.exe' -o -name '*.dmg' -o -name '*.AppImage' -o -name '*.deb' \) \
+            -not -path '*/win-unpacked/*' -not -path '*/node_modules/*' -exec cp {} out/ \;
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vacation-request-${{ matrix.name }}
+          path: out/*
+          if-no-files-found: error

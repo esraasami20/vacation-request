@@ -1,0 +1,9 @@
+﻿bin/
+obj/
+dist/
+node_modules/
+*.log
+*.err
+.vs/
+.electron/
+**/Properties/launchSettings.json
