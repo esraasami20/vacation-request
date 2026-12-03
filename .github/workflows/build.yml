@@ -38,8 +38,8 @@ jobs:
         shell: bash
         run: |
           mkdir -p out
-          find app/bin/Release -type f \( -name '*.exe' -o -name '*.dmg' -o -name '*.AppImage' -o -name '*.deb' \) \
-            -not -path '*/win-unpacked/*' -not -path '*/node_modules/*' -exec cp {} out/ \;
+          # installers sit directly in app/bin/Release/<tfm>/<rid>/publish/ (depth 4 below Release)
+          find app/bin/Release -mindepth 4 -maxdepth 4 -type f \( -name '*.exe' -o -name '*.dmg' -o -name '*.AppImage' -o -name '*.deb' \) -exec cp {} out/ \;
           ls -la out
 
       - uses: actions/upload-artifact@v4
